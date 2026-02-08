@@ -1,0 +1,18 @@
+[
+    {
+        "ParameterKey": "KeyPairName",
+        "ParameterValue": "vockey"
+    },
+    {
+        "ParameterKey": "S3BucketName",
+        "ParameterValue": "cosc2825-s3974735-dynamic-website"
+    },
+    {
+        "ParameterKey": "DBUsername",
+        "ParameterValue": "admin"
+    },
+    {
+        "ParameterKey": "DBPassword",
+        "ParameterValue": "Admin123456"
+    }
+]

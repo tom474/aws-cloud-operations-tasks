@@ -1,0 +1,11 @@
+{
+  "TopicConfigurations": [
+    {
+      "TopicArn": "arn:aws:sns:us-east-1:748776560001:s3974735-s3-notifications",
+      "Events": [
+        "s3:ObjectCreated:*",
+        "s3:ObjectRemoved:*"
+      ]
+    }
+  ]
+}

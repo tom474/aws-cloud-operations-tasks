@@ -1,0 +1,8 @@
+{
+  "Type": "HTTP",
+  "IPAddress": "54.160.192.9",
+  "Port": 80,
+  "ResourcePath": "/",
+  "RequestInterval": 30,
+  "FailureThreshold": 3
+}

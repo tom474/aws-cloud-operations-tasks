@@ -1,0 +1,19 @@
+{
+  "Comment": "Secondary record pointing to S3 static website",
+  "Changes": [
+    {
+      "Action": "CREATE",
+      "ResourceRecordSet": {
+        "Name": "cosc2825-s3974735.site",
+        "Type": "A",
+        "SetIdentifier": "Secondary-S3",
+        "Failover": "SECONDARY",
+        "AliasTarget": {
+          "HostedZoneId": "Z3AQBSTGFYJSTF",
+          "DNSName": "cosc2825-s3974735.site.s3-website-us-east-1.amazonaws.com",
+          "EvaluateTargetHealth": false
+        }
+      }
+    }
+  ]
+}

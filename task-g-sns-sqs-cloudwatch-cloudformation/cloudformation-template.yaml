@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Task G - SNS, SQS and CloudWatch Alarm"
+
+Parameters:
+    EmailAddress:
+        Description: Email address for SNS notifications
+        Type: String
+
+Resources:
+    # ==================== SNS Topic named TopicAlarm-TaskG ====================
+    TopicAlarm:
+        Type: AWS::SNS::Topic
+        Properties:
+            TopicName: TopicAlarm-TaskG
+
+    # ==================== Email Subscription for SNS Topic ====================
+    EmailSubscription:
+        Type: AWS::SNS::Subscription
+        Properties:
+            TopicArn: !Ref TopicAlarm
+            Protocol: email
+            Endpoint: !Ref EmailAddress
+
+    # ==================== SQS Queue named LabQueue-TaskG ====================
+    LabQueue:
+        Type: AWS::SQS::Queue
+        Properties:
+            QueueName: LabQueue-TaskG
+
+    # ==================== CloudWatch Alarm named AlarmSQS-TaskG ====================
+    AlarmSQS:
+        Type: AWS::CloudWatch::Alarm
+        Properties:
+            AlarmName: AlarmSQS-TaskG
+            AlarmDescription: Triggers when the number of messages in LabQueue-TaskG exceeds 1
+            MetricName: ApproximateNumberOfMessagesVisible
+            Namespace: AWS/SQS
+            Statistic: Average
+            Period: 60
+            EvaluationPeriods: 1
+            Threshold: 1
+            ComparisonOperator: GreaterThanThreshold
+            Dimensions:
+                - Name: QueueName
+                  Value: !GetAtt LabQueue.QueueName
+            AlarmActions:
+                - !Ref TopicAlarm
+
+Outputs:
+    SNSTopicArn:
+        Description: ARN of the SNS Topic
+        Value: !Ref TopicAlarm
+
+    SQSQueueUrl:
+        Description: URL of the SQS Queue
+        Value: !Ref LabQueue
+
+    SQSQueueArn:
+        Description: ARN of the SQS Queue
+        Value: !GetAtt LabQueue.Arn
+
+    CloudWatchAlarmName:
+        Description: Name of the CloudWatch Alarm
+        Value: !Ref AlarmSQS

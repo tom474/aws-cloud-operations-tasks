@@ -1,0 +1,21 @@
+{
+  "Comment": "Primary record pointing to EC2 website",
+  "Changes": [
+    {
+      "Action": "CREATE",
+      "ResourceRecordSet": {
+        "Name": "cosc2825-s3974735.site",
+        "Type": "A",
+        "SetIdentifier": "Primary-EC2",
+        "Failover": "PRIMARY",
+        "TTL": 60,
+        "ResourceRecords": [
+          {
+            "Value": "34.234.83.202"
+          }
+        ],
+        "HealthCheckId": "e07ee516-b7d6-415c-bb8e-c4e7000066a9"
+      }
+    }
+  ]
+}

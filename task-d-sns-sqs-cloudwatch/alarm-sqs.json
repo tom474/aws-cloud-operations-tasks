@@ -1,0 +1,20 @@
+{
+  "AlarmName": "AlarmSQS",
+  "AlarmDescription": "Triggers when the number of messages in LabQueue exceeds 1",
+  "Namespace": "AWS/SQS",
+  "MetricName": "ApproximateNumberOfMessagesVisible",
+  "Dimensions": [
+    {
+      "Name": "QueueName",
+      "Value": "LabQueue"
+    }
+  ],
+  "Statistic": "Average",
+  "Period": 60,
+  "EvaluationPeriods": 1,
+  "Threshold": 1,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:748776560001:TopicAlarm"
+  ]
+}

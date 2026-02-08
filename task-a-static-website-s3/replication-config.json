@@ -1,0 +1,18 @@
+{
+  "Role": "arn:aws:iam::748776560001:role/LabRole",
+  "Rules": [
+    {
+      "ID": "ReplicateToBackupBucket",
+      "Status": "Enabled",
+      "Priority": 1,
+      "DeleteMarkerReplication": {
+        "Status": "Enabled"
+      },
+      "Filter": {},
+      "Destination": {
+        "Bucket": "arn:aws:s3:::cosc2825-s3974735-backup",
+        "StorageClass": "STANDARD"
+      }
+    }
+  ]
+}

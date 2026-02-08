@@ -1,0 +1,23 @@
+{
+  "Rules": [
+    {
+      "ID": "NonCurrentObjectTransitions",
+      "Status": "Enabled",
+      "Filter": {},
+      "NoncurrentVersionTransitions": [
+        {
+          "NoncurrentDays": 30,
+          "StorageClass": "STANDARD_IA"
+        },
+        {
+          "NoncurrentDays": 90,
+          "StorageClass": "ONEZONE_IA"
+        },
+        {
+          "NoncurrentDays": 365,
+          "StorageClass": "DEEP_ARCHIVE"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "AlarmName": "TaskC-EC2-Website-Unhealthy",
+  "AlarmDescription": "Triggers when EC2 website health check fails",
+  "Namespace": "AWS/Route53",
+  "MetricName": "HealthCheckStatus",
+  "Dimensions": [
+    {
+      "Name": "HealthCheckId",
+      "Value": "e07ee516-b7d6-415c-bb8e-c4e7000066a9"
+    }
+  ],
+  "Statistic": "Minimum",
+  "Period": 60,
+  "EvaluationPeriods": 1,
+  "Threshold": 1,
+  "ComparisonOperator": "LessThanThreshold",
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:748776560001:s3974735-taskc-healthcheck"
+  ]
+}
